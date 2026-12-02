@@ -1,7 +1,7 @@
 import { sampleLogging } from "@base/common";
 import { getRequest } from "./request.js";
 
-const baseUrl = `http://localhost:3088`;
+const baseUrl = import.meta.env.VITE_BACKEND_URL;
 
 class Api {
   async pingBackend(): Promise<string> {

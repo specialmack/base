@@ -6,9 +6,9 @@ import {
   sendFailureResponse,
   sendSuccessResponse,
 } from "./api/sendResponse.js";
+import { env } from "./env.js";
 
 const app = express();
-const port = 3088;
 
 app.use(cors());
 app.use(express.json());
@@ -25,6 +25,6 @@ app.use((req, res: Response<ApiResponse<never>>) => {
 });
 app.use(apiErrorHandler);
 
-app.listen(port, () => {
-  console.log(`Server is running on http://localhost:${port}`);
+app.listen(env.backendPort, () => {
+  console.log(`Server is running on http://localhost:${env.backendPort}`);
 });

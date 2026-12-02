@@ -2,3 +2,7 @@
 **/node_modules
 build
 .npmrc
+# local environment, see .env.example
+.env
+.env.*
+!.env.example
