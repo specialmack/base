@@ -1,21 +1,14 @@
 import { sampleLogging } from "@base/common";
+import { getRequest } from "./request.js";
 
 const baseUrl = `http://localhost:3088`;
 
 class Api {
-  constructor() {}
-
   async pingBackend(): Promise<string> {
     console.log("PING");
     sampleLogging();
 
-    const requestUrl = `${baseUrl}/ping`;
-
-    return fetch(requestUrl, {
-      method: "GET",
-    }).then((response) => {
-      return response.text() as Promise<string>;
-    });
+    return getRequest<string>(`${baseUrl}/ping`);
   }
 }
 
