@@ -11,7 +11,7 @@ app.use(express.json());
 app.get("/ping", (_req, res) => {
   console.log("PINGED");
   sampleLogging();
-  res.status(200);
+  res.status(200).send("pong");
 });
 
 app.listen(port, () => {
